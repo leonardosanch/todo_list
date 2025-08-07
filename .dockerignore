@@ -1,0 +1,112 @@
+# Virtual environments
+venv/
+env/
+.venv/
+.env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Documentation
+*.md
+docs/
+README.md
+DECISION_LOG.md
+
+# Testing (no necesario en contenedor)
+# tests/
+.pytest_cache/
+coverage.xml
+.coverage
+htmlcov/
+
+# Development tools
+#.flake8
+.pre-commit-config.yaml
+# pytest.ini
+ruff.toml
+pyproject.toml
+.editorconfig
+
+# Docker
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# Logs
+*.log
+logs/
+
+# Database files (si existieran)
+*.db
+*.sqlite
+*.sqlite3
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# Node modules (si existieran)
+node_modules/
+npm-debug.log*
+
+# Environment files (seguridad)
+.env
+.env.local
+.env.*.local
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+*.ipynb
+
+# Development data
+data/
+backups/
+migrations/alembic.ini
+alembic/
+
+# Large files
+*.zip
+*.tar.gz
+*.tgz
+*.rar
+*.7z

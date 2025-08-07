@@ -1,0 +1,80 @@
+# Configuración de Ruff - Linter moderno para Python
+target-version = "py311"
+line-length = 88
+indent-width = 4
+
+[lint]
+# Reglas habilitadas
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "UP",  # pyupgrade
+    "SIM", # flake8-simplify
+    "TCH", # flake8-type-checking
+    "PTH", # flake8-use-pathlib
+    "T20", # flake8-print
+]
+
+# Reglas ignoradas
+ignore = [
+    "E501",   # Line too long (black handles this)
+    "B008",   # Do not perform function calls in argument defaults
+    "B904",   # Within an `except` clause, raise exceptions with `raise ... from err`
+    "T201",   # print found (useful for debugging)
+    "SIM108", # Use ternary operator instead of if-else
+]
+
+# Archivos a excluir
+exclude = [
+    ".git",
+    "__pycache__",
+    "venv",
+    ".venv", 
+    "env",
+    ".env",
+    "build",
+    "dist",
+    "*.egg-info",
+    ".pytest_cache",
+    "migrations",
+    "htmlcov",
+]
+
+# Configuración por archivos
+[lint.per-file-ignores]
+"__init__.py" = ["F401"]  # Unused imports en __init__.py
+"tests/*" = ["E501", "F401", "T201"]  # Tests más flexibles
+"*/config.py" = ["E501"]  # Config files pueden ser largos
+
+[lint.isort]
+# Configuración de import sorting
+known-first-party = ["app"]
+known-third-party = ["fastapi", "pydantic", "sqlalchemy"]
+section-order = ["future", "standard-library", "third-party", "first-party", "local-folder"]
+split-on-trailing-comma = true
+force-grid-wrap = 0
+use-parentheses = true
+ensure-newline-before-comments = true
+line-length = 88
+
+[lint.flake8-quotes]
+inline-quotes = "double"
+multiline-quotes = "double"
+
+[lint.mccabe]
+max-complexity = 10
+
+[format]
+# Configuración de formato (compatible con black)
+quote-style = "double"
+indent-style = "space"
+skip-source-first-line = false
+line-ending = "auto"
+
+[lint.pyupgrade]
+# Mantener compatibilidad con Python 3.11
+keep-runtime-typing = true
